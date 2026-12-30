@@ -1,16 +1,65 @@
-# React + Vite
+# Pizza Delivery App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern React and Vite application for browsing pizzas and building a pizza delivery ordering experience.
 
-Currently, two official plugins are available:
+## Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project provides the frontend foundation for a pizza delivery application. It currently uses a Vite-powered React starter interface and is being prepared for product browsing, cart management, checkout, authentication, and order tracking features.
 
-## React Compiler
+The application is organized as a single-page React app with component markup in `src/App.jsx`, application mounting in `src/main.jsx`, and global and component styles in `src/index.css` and `src/App.css`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technology Stack
 
-## Expanding the Oxlint configuration
+- React 19
+- React DOM 19
+- Vite 8
+- JavaScript ES modules
+- CSS
+- Oxlint
+- npm
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Prerequisites
+
+- Node.js 20.19 or newer, or 22.12 or newer
+- npm
+
+## Installation
+
+From the project root:
+
+```bash
+cd pizza-delivery
+npm install
+```
+
+## Development
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+Vite will print the local development URL in the terminal, typically `http://localhost:5173`.
+
+Other available commands:
+
+```bash
+npm run build
+npm run lint
+npm run preview
+```
+
+- `npm run build` creates a production build.
+- `npm run lint` runs Oxlint.
+- `npm run preview` serves the production build locally.
+
+## Current Project Status
+
+The repository currently contains the default React + Vite starter application:
+
+- React mounting and Strict Mode are configured.
+- Vite development, build, preview, and Oxlint scripts are available.
+- The starter counter and documentation interface are still present.
+- Pizza menu, cart, checkout, authentication, and order-tracking features have not yet been implemented.
+- Backend services, database integration, payment processing, and API communication are not currently connected to the frontend.
