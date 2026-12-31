@@ -1,0 +1,492 @@
+.stage3-home .main-nav {
+  gap: clamp(14px, 2.2vw, 30px);
+}
+
+.stage3-home .nav-link {
+  white-space: nowrap;
+}
+
+.stage3-home [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 500ms ease,
+    transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.stage3-home [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stage3-home .hero-section.is-visible .hero-copy {
+  animation: stage3-hero-copy-in 650ms ease both;
+}
+
+.stage3-home .hero-section.is-visible .hero-pizza {
+  animation:
+    stage3-hero-pizza-in 720ms cubic-bezier(0.2, 0.7, 0.2, 1) both,
+    stage3-pizza-float 6s ease-in-out 720ms infinite;
+}
+
+.stage3-home .pizza-card {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.stage3-home .pizza-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 113, 54, 0.48);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+}
+
+.stage3-home .pizza-image {
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pizza-image-skeleton {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.08) 45%, transparent 65%),
+    #242321;
+  background-size: 220% 100%;
+  animation: stage3-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.pizza-image-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #392619, #242321 68%);
+  color: var(--orange);
+  font-size: 34px;
+}
+
+.pizza-image-fallback span {
+  opacity: 0.8;
+}
+
+.stage3-home .pizza-card:hover .pizza-image {
+  transform: scale(1.055);
+}
+
+.pizza-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.pizza-card-actions .add-button {
+  flex: 1;
+}
+
+.pizza-customize-button {
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.pizza-customize-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.sort-control select {
+  min-height: 38px;
+  max-width: 190px;
+  padding: 0 30px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 11px;
+}
+
+.stage3-home .category-button {
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.stage3-home .category-button:active,
+.stage3-home .add-button:active,
+.stage3-home .primary-button:active,
+.pizza-customize-button:active {
+  transform: scale(0.97);
+}
+
+.quantity-value {
+  animation: stage3-quantity-pop 180ms ease both;
+}
+
+.cart-layer .cart-panel {
+  animation: stage3-cart-in 280ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.cart-checkout-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.stage3-modal-layer {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.stage3-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.78);
+  cursor: pointer;
+  animation: stage3-fade-in 180ms ease both;
+}
+
+.stage3-modal {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 520px);
+  max-height: min(88vh, 760px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #1b1b1b;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  animation: stage3-modal-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.stage3-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.stage3-modal-heading h2 {
+  margin: 8px 0 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 6vw, 32px);
+  letter-spacing: -0.04em;
+}
+
+.stage3-modal-description {
+  margin: 12px 0 18px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.stage3-modal-close {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.customize-options {
+  display: grid;
+  gap: 7px;
+  margin: 17px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.customize-options legend {
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.customize-choice {
+  min-height: 42px;
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 11px;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.customize-choice:has(input:checked) {
+  border-color: rgba(255, 113, 54, 0.7);
+  background: rgba(255, 113, 54, 0.08);
+  color: var(--text-primary);
+}
+
+.customize-choice input {
+  accent-color: var(--orange);
+}
+
+.customize-choice strong {
+  color: var(--text-primary);
+  font-size: 10px;
+}
+
+.customize-add-button {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.stage3-toast {
+  position: fixed;
+  z-index: 30;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 40px);
+  padding: 13px 17px;
+  border: 1px solid rgba(255, 113, 54, 0.55);
+  border-radius: 5px;
+  background: #22201e;
+  color: var(--text-primary);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  animation: stage3-toast-in 220ms ease both;
+}
+
+.stage3-toast span {
+  color: var(--orange);
+  font-weight: 900;
+}
+
+@keyframes stage3-hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stage3-hero-pizza-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) rotate(-5deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes stage3-pizza-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes stage3-cart-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stage3-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stage3-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stage3-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  @keyframes stage3-skeleton-shimmer {
+    to {
+      background-position: -220% 0;
+    }
+  }
+
+  @keyframes stage3-quantity-pop {
+    50% {
+      transform: scale(1.18);
+    }
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .stage3-home .site-header {
+    gap: 12px;
+  }
+
+  .stage3-home .main-nav {
+    gap: 14px;
+  }
+
+  .sort-control {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .stage3-home .site-header {
+    min-height: 76px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .stage3-home .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+    padding: 0 0 3px;
+  }
+
+  .stage3-home .main-nav .nav-link {
+    font-size: 11px;
+  }
+
+  .stage3-home .menu-controls {
+    flex-wrap: wrap;
+  }
+
+  .stage3-home .search-box {
+    flex: 1 1 100%;
+    order: 2;
+  }
+
+  .sort-control {
+    margin-left: 0;
+  }
+
+  .stage3-modal {
+    padding: 19px;
+  }
+}
+
+@media (max-width: 420px) {
+  .pizza-card-actions {
+    gap: 6px;
+  }
+
+  .pizza-customize-button {
+    padding: 0 7px;
+    font-size: 9px;
+  }
+
+  .stage3-home .cart-trigger-label {
+    display: none;
+  }
+
+  .stage3-toast {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage3-home [data-reveal],
+  .stage3-home [data-reveal].is-visible,
+  .stage3-home .hero-section.is-visible .hero-copy,
+  .stage3-home .hero-section.is-visible .hero-pizza,
+  .stage3-home .pizza-card,
+  .stage3-home .pizza-image,
+  .stage3-modal,
+  .stage3-modal-backdrop,
+  .stage3-toast,
+  .pizza-image-skeleton,
+  .quantity-value,
+  .cart-layer .cart-panel {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .stage3-home [data-reveal] {
+    opacity: 1;
+  }
+}

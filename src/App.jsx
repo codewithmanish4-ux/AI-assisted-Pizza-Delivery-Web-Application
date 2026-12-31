@@ -1,121 +1,216 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useCallback, useEffect, useState } from 'react'
+import {
+  BrowserRouter,
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
+import IntroVideo from './components/IntroVideo.jsx'
+import HomePage from './pages/HomePage.jsx'
+import {
+  AddressPage,
+  CheckoutPage,
+  LoginPage,
+  OrderConfirmationPage,
+} from './pages/Stage3Pages.jsx'
+import {
+  addPizzaToCart,
+  changeCartQuantity,
+  getCartSubtotal,
+  removePizzaFromCart,
+} from './utils/ordering.js'
+import './pages/RouteTransitions.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const INTRO_SESSION_KEY = 'crusto-intro-played'
+
+function shouldShowIntro() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return false
+  }
+
+  try {
+    return !window.sessionStorage.getItem(INTRO_SESSION_KEY)
+  } catch (error) {
+    console.warn('Unable to read the CRUSTO intro session state.', error)
+    return true
+  }
+}
+
+function NotFoundPage() {
+  return (
+    <main className="not-found-page">
+      <p className="eyebrow">404 · WRONG TURN</p>
+      <h1>That slice isn’t on the menu.</h1>
+      <p>The page you’re looking for may have moved or is no longer available.</p>
+      <Link className="primary-button" to="/">
+        Back to CRUSTO
+      </Link>
+    </main>
+  )
+}
+
+function AppRoutes() {
+  const [cartItems, setCartItems] = useState([])
+  const [addresses, setAddresses] = useState([])
+  const [selectedAddressId, setSelectedAddressId] = useState(null)
+  const [demoOrder, setDemoOrder] = useState(null)
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  function saveAddress(address) {
+    const savedAddress = {
+      ...address,
+      id: address.id || `address-${Date.now()}`,
+    }
+
+    setAddresses((currentAddresses) =>
+      address.id
+        ? currentAddresses.map((item) =>
+            item.id === address.id ? savedAddress : item,
+          )
+        : [...currentAddresses, savedAddress],
+    )
+    setSelectedAddressId((currentId) => currentId ?? savedAddress.id)
+  }
+
+  function deleteAddress(addressId) {
+    setAddresses((currentAddresses) =>
+      currentAddresses.filter((address) => address.id !== addressId),
+    )
+    setSelectedAddressId((currentId) =>
+      currentId === addressId ? null : currentId,
+    )
+  }
+
+  function placeDemoOrder(paymentMethod) {
+    const address = addresses.find(
+      (item) => item.id === selectedAddressId,
+    )
+    const subtotal = getCartSubtotal(cartItems)
+    const deliveryFee = 40
+
+    if (!address) {
+      navigate('/addresses')
+      return
+    }
+
+    if (cartItems.length === 0) {
+      navigate('/')
+      return
+    }
+
+    setDemoOrder({
+      orderNumber: `CR-${Date.now().toString().slice(-6)}`,
+      items: cartItems,
+      address,
+      subtotal,
+      deliveryFee,
+      total: subtotal + deliveryFee,
+      paymentMethod,
+      estimatedDelivery: '30–40 minutes',
+      isDemo: true,
+    })
+    setCartItems([])
+    navigate('/order-confirmation')
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="route-transition" key={location.pathname}>
+      <Routes location={location}>
+        <Route
+          path="/"
+          element={
+            <HomePage
+              cartItems={cartItems}
+              onAddToCart={(pizza, customization) =>
+                setCartItems((current) =>
+                  addPizzaToCart(current, pizza, customization),
+                )
+              }
+              onChangeQuantity={(itemKey, amount) =>
+                setCartItems((current) =>
+                  changeCartQuantity(current, itemKey, amount),
+                )
+              }
+              onRemoveFromCart={(itemKey) =>
+                setCartItems((current) =>
+                  removePizzaFromCart(current, itemKey),
+                )
+              }
+            />
+          }
+        />
+        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/addresses"
+          element={
+            <AddressPage
+              addresses={addresses}
+              selectedAddressId={selectedAddressId}
+              onSave={saveAddress}
+              onDelete={deleteAddress}
+              onSelect={setSelectedAddressId}
+            />
+          }
+        />
+        <Route
+          path="/checkout"
+          element={
+            <CheckoutPage
+              cartItems={cartItems}
+              addresses={addresses}
+              selectedAddressId={selectedAddressId}
+              onSelectAddress={setSelectedAddressId}
+              onContinueShopping={() => navigate('/')}
+              onPlaceOrder={placeDemoOrder}
+            />
+          }
+        />
+        <Route
+          path="/order-confirmation"
+          element={
+            demoOrder ? (
+              <OrderConfirmationPage
+                order={demoOrder}
+                onContinueShopping={() => navigate('/')}
+              />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </div>
+  )
+}
 
-      <div className="ticks"></div>
+function App() {
+  const [showIntro, setShowIntro] = useState(shouldShowIntro)
+  const finishIntro = useCallback(() => setShowIntro(false), [])
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+  useEffect(() => {
+    if (!showIntro) {
+      return
+    }
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, 'true')
+    } catch (error) {
+      console.warn('Unable to save the CRUSTO intro session state.', error)
+    }
+  }, [showIntro])
+
+  return (
+    <BrowserRouter>
+      <div inert={showIntro} aria-hidden={showIntro}>
+        <AppRoutes />
+      </div>
+      {showIntro && <IntroVideo onComplete={finishIntro} />}
+    </BrowserRouter>
   )
 }
 
